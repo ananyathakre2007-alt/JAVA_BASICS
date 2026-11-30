@@ -1,15 +1,19 @@
+import java.util.Arrays;
 public class Recursion {
     static void main() {
 //        print(1);
 //        System.out.println(Fibonacci(4));
-        int[] arr = {1,2,4,3,1,4,2};
+        int[] arr = {1,2,4,3,0,41,2};
 //        System.out.println(binary(arr,3,0,arr.length-1));
 //        System.out.println(sumofdigits(12345,0));
 //        System.out.println(sumofn(0,7));
 //        System.out.println(prodofdigits(1,1234));
 //        System.out.println(reverseofnum(0,12345));
 //        System.out.println(ReverseofString("abcd",0));
-        System.out.println(numofzero(10110000));
+//        System.out.println(numofzero(10110000));
+//        System.out.println(firstocc(arr,2,0));
+//        System.out.println(LengthOfString("Ananyas",0));
+        System.out.println(Arrays.toString(MinAndMax(arr,arr[0],arr[0],1)));
 
     }
 
@@ -103,6 +107,57 @@ public class Recursion {
         }
         int c = (n%10)==0?1:0;
         return numofzero(n/10)+c;
+    }
+
+    static int firstocc(int[] arr,int target,int i) {
+        if (i == arr.length ) {
+            return -1;
+        }
+        if (arr[i] == target) {
+            return i;
+        }
+        return firstocc(arr, target, i + 1);
+    }
+
+    static int lastocc(int[] arr,int target,int i){
+        if (i == arr.length ) {
+            return -1;
+        }
+
+        int ans =  lastocc(arr, target, i + 1);
+
+        if(ans==-1){
+            return -1;
+        }
+
+        if (arr[i] == target) {
+            return i;
+        }
+        return -1;
+
+    }
+
+    static int LengthOfString(String str,int count){
+        try{
+            str.charAt(count);
+            return LengthOfString(str,count+1);
+        }catch(IndexOutOfBoundsException e){
+            return count;
+
+        }
+    }
+
+    static int[] MinAndMax(int[] arr,int min,int max,int i){
+        if(i==arr.length){
+            return new int[] {min,max};
+        }
+        if(arr[i]>max){
+            max=arr[i];
+        }
+        if(arr[i]<min){
+            min=arr[i];
+        }
+        return MinAndMax(arr,min,max,i+1);
     }
 }
 
