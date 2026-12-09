@@ -3,7 +3,7 @@ public class Recursion {
     static void main() {
 //        print(1);
 //        System.out.println(Fibonacci(4));
-        int[] arr = {1,2,4,3,0,41,2};
+        int[] arr = {1,6,2,4,3,0,41,2};
 //        System.out.println(binary(arr,3,0,arr.length-1));
 //        System.out.println(sumofdigits(12345,0));
 //        System.out.println(sumofn(0,7));
@@ -13,7 +13,12 @@ public class Recursion {
 //        System.out.println(numofzero(10110000));
 //        System.out.println(firstocc(arr,2,0));
 //        System.out.println(LengthOfString("Ananyas",0));
-        System.out.println(Arrays.toString(MinAndMax(arr,arr[0],arr[0],1)));
+//        System.out.println(Arrays.toString(MinAndMax(arr,arr[0],arr[0],1)))
+//        Triangle2(4,0,0);
+//        BubbleSort(arr,0,0);
+//        System.out.println(Arrays.toString(arr));
+        Selection(arr,arr.length-1);
+        System.out.println(Arrays.toString(arr));
 
     }
 
@@ -159,5 +164,81 @@ public class Recursion {
         }
         return MinAndMax(arr,min,max,i+1);
     }
-}
+
+    static void Triangle(int n,int i,int j){
+        if(i==n){
+            return;
+        }
+        if(j<n-i){
+            System.out.print("*");
+            Triangle(n,i,j+1);
+        }else{
+            System.out.println();
+            Triangle(n,i+1,0);
+        }
+    }
+
+    static void Triangle2(int n,int i,int j){
+        if(i==n){
+            return;
+        }
+        if(j<n-i){
+
+            Triangle2(n,i,j+1);
+            System.out.print("*");
+        }else{
+
+            Triangle2(n,i+1,0);
+            System.out.println();
+        }
+    }
+
+    static void BubbleSort(int[] arr,int i,int j){
+        if(i==arr.length-1){
+            return;
+        }
+        if(j<arr.length-1-i) {
+            if (arr[j] > arr[j + 1]) {
+                int temp = arr[j];
+                arr[j] = arr[j + 1];
+                arr[j + 1] = temp;
+            }
+            BubbleSort(arr, i, j + 1);
+        }
+            else{
+                BubbleSort(arr,i+1,0);
+            }
+        }
+
+    static int getMax(int[] arr, int s, int last) {
+        int max = s;
+
+        if (s == last) {
+            return max;
+        }
+
+        int ans = getMax(arr, s + 1, last);
+
+        if (arr[ans] > arr[max]) {
+            max = ans;
+        }
+
+        return max;
+    }
+    static void Selection(int[] arr, int last) {
+        if (last == 0) {
+            return;
+        }
+
+        int max = getMax(arr, 0, last);
+
+        int temp = arr[max];
+        arr[max] = arr[last];
+        arr[last] = temp;
+
+        Selection(arr, last - 1);
+    }
+    }
+
+
 
