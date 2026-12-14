@@ -4,8 +4,13 @@ public class String_Recursion {
         String str="abc";
 //        System.out.println(skip_apple(str));
 //        SubsequenceAscii(str,"");
-        System.out.println(Subsequence_Arraylist(str,""));
+//        System.out.println(Subsequence_Arraylist(str,""));
+//        Permutations("","abc");
 
+//        ArrayList<String>ans=Permutationslist("","abc");
+//        System.out.println(ans);
+
+        System.out.println(Permutationscount("","abc"));
     }
 
 //Skip a character
@@ -52,9 +57,9 @@ public class String_Recursion {
     }
 
     static ArrayList<String> Subsequence_Arraylist(String old,String neww) {
-        ArrayList<String> list = new ArrayList<>();
 
         if (old.isEmpty()) {
+            ArrayList<String> list = new ArrayList<>();
             list.add(neww);
             return list;
         }
@@ -80,7 +85,51 @@ public class String_Recursion {
         SubsequenceAscii(old.substring(1),(int)ch+neww);
     }
 
+    static void Permutations(String p,String up){
+        if(up.isEmpty()){
+            System.out.println(p);
+            return;
+        }
+        char ch=up.charAt(0);
+        for(int i=0;i<=p.length();i++){
+            String first=p.substring(0,i);
+            String second = p.substring(i,p.length());
+            Permutations(first+ch+second,up.substring(1));
 
+        }
+    }
+
+    static ArrayList<String> Permutationslist(String p,String up){
+        if(up.isEmpty()){
+            ArrayList<String> list = new ArrayList<>();
+            list.add(p);
+            return list;
+        }
+        ArrayList<String> ans = new ArrayList<>();
+        char ch=up.charAt(0);
+        for(int i=0;i<=p.length();i++){
+            String first=p.substring(0,i);
+            String second = p.substring(i,p.length());
+            ans.addAll(Permutationslist(first+ch+second,up.substring(1)));
+
+        }
+        return ans;
+    }
+
+    static int Permutationscount(String p,String up){
+        if(up.isEmpty()){
+            return 1;
+        }
+        int count=0;
+        char ch=up.charAt(0);
+        for(int i=0;i<=p.length();i++){
+            String first=p.substring(0,i);
+            String second = p.substring(i,p.length());
+            count= count + Permutationscount(first+ch+second,up.substring(1));
+
+        }
+        return count;
+    }
 
 
 }
