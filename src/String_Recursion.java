@@ -10,7 +10,9 @@ public class String_Recursion {
 //        ArrayList<String>ans=Permutationslist("","abc");
 //        System.out.println(ans);
 
-        System.out.println(Permutationscount("","abc"));
+//        System.out.println(Permutationscount("","abc"));
+        ArrayList<String> ans=PhoneNumber2("","23");
+        System.out.println(ans);
     }
 
 //Skip a character
@@ -131,5 +133,29 @@ public class String_Recursion {
         return count;
     }
 
+    static void PhoneNumber(String p,String up){
+        if(up.isEmpty()){
+            System.out.println(p);
+        }
+        int digit = up.charAt(0)-'0';
+        for(int i =((digit-1)*3);i<digit*3;i++){
+            char ch = (char)('a'+i);
+            PhoneNumber(ch+p,up.substring(1));
+        }
+    }
 
+    static ArrayList<String> PhoneNumber2(String p,String up){
+        if(up.isEmpty()){
+            ArrayList<String> list = new ArrayList<>();
+            list.add(p);
+            return list;
+        }
+        ArrayList<String> ans=new ArrayList<>();
+        int digit = up.charAt(0)-'0';
+        for(int i =((digit-1)*3);i<digit*3;i++) {
+            char ch = (char) ('a' + i);
+            ans.addAll(PhoneNumber2(ch + p, up.substring(1)));
+        }
+        return ans;
+    }
 }
